@@ -57,6 +57,7 @@ namespace WebApiDotNet.Controllers
 
         //api/Department -> post
         [HttpPost]
+        [Authorize]
         public IActionResult AddDept(Department dept)
         {
             Context.Department.Add(dept);
@@ -68,6 +69,7 @@ namespace WebApiDotNet.Controllers
         //api/Department -> put
 
         [HttpPut("{id}")]
+        [Authorize]
         public IActionResult UpdateDept(int id, Department departfromRequest)
         {
             Department departfromDB = Context.Department.FirstOrDefault(d => d.Id == id);
